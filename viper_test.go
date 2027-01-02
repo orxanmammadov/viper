@@ -1814,6 +1814,11 @@ func TestWriteConfigEncodingFailure(t *testing.T) {
 	require.ErrorAs(t, v.SafeWriteConfigAs("new.json"), &marshalErr)
 	_, err = fs.Stat("new.json")
 	require.ErrorIs(t, err, os.ErrNotExist)
+
+	v.SetConfigType("json")
+	var buf bytes.Buffer
+	require.ErrorAs(t, v.WriteConfigTo(&buf), &marshalErr)
+	assert.Zero(t, buf.Len())
 }
 
 func TestWriteConfig(t *testing.T) {
